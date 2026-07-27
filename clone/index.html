@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en"
+      data-theme="claude" data-mode="dark" data-color-version="v2" data-darker-default
+      data-dframe data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New chat</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/anim.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="cds-root" data-sidebar="expanded">
+
+<div id="root">
+<div class="dframe-root">
+
+  <!-- ============================ SIDEBAR (spec §6) ==================== -->
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-top">
+        <span class="wordmark" id="wordmark"></span>
+        <button class="btn icon-only muted" id="btn-sidebar-toggle" type="button"
+                aria-label="Close sidebar" data-tip="Close sidebar ⌘B">
+          <span class="fill"></span><span class="label"><span data-icon="sidebar"></span></span>
+        </button>
+        <button class="btn icon-only muted" id="btn-search" type="button"
+                aria-label="Search chats and projects" data-tip="Search ⌘K">
+          <span class="fill"></span><span class="label"><span data-icon="search"></span></span>
+        </button>
+      </div>
+
+      <div class="seg sidebar-seg" role="radiogroup" aria-label="Workspace" id="seg-workspace">
+        <div class="seg-thumb-track"><div class="seg-thumb"></div></div>
+        <span class="seg-item" role="radio" aria-checked="true" tabindex="0" data-value="home">
+          <span data-icon="home"></span><span class="seg-label">Home</span>
+        </span>
+        <span class="seg-item" role="radio" aria-checked="false" tabindex="-1" data-value="code">
+          <span data-icon="code"></span><span class="seg-label">Code</span>
+        </span>
+      </div>
+
+      <div class="sidebar-scroll">
+        <nav aria-label="Main" id="nav-home">
+          <button class="row" id="nav-new" type="button">
+            <span class="row-icon" data-icon="plus"></span>
+            <span class="row-label">New</span>
+            <span class="row-kbd">⇧⌘O</span>
+          </button>
+          <button class="row" type="button" data-nav="recents">
+            <span class="row-icon" data-icon="chats"></span><span class="row-label">Chats and tasks</span>
+          </button>
+          <button class="row" type="button" data-nav="projects">
+            <span class="row-icon" data-icon="projects"></span><span class="row-label">Projects</span>
+          </button>
+          <button class="row" type="button" data-nav="artifacts">
+            <span class="row-icon" data-icon="artifacts"></span><span class="row-label">Artifacts</span>
+          </button>
+          <button class="row" type="button" data-nav="scheduled">
+            <span class="row-icon" data-icon="scheduled"></span><span class="row-label">Scheduled</span>
+          </button>
+          <button class="row" type="button" data-nav="customize">
+            <span class="row-icon" data-icon="customize"></span><span class="row-label">Customize</span>
+          </button>
+        </nav>
+
+        <!-- the Code workspace swaps the whole nav out (spec §19.7) -->
+        <nav aria-label="Code" id="nav-code" hidden>
+          <button class="row" type="button" data-nav="new">
+            <span class="row-icon" data-icon="plus"></span>
+            <span class="row-label">New</span>
+            <span class="row-kbd">⇧⌘O</span>
+          </button>
+          <button class="row" type="button" data-nav="artifacts">
+            <span class="row-icon" data-icon="artifacts"></span><span class="row-label">Artifacts</span>
+          </button>
+          <button class="row" type="button" data-nav="customize">
+            <span class="row-icon" data-icon="customize"></span><span class="row-label">Customize</span>
+          </button>
+          <button class="row" type="button" data-nav="more">
+            <span class="row-icon" data-icon="dots-v"></span><span class="row-label">More</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-note" id="code-sessions" hidden>Sessions you start will show up here</div>
+
+        <div class="recents-head">
+          <span>Recents</span>
+          <span class="grow"></span>
+          <button class="btn icon-only head-btn" type="button" aria-label="Filter and group recents">
+            <span class="fill"></span><span class="label"><span data-icon="filter"></span></span>
+          </button>
+        </div>
+        <div id="recents"></div>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="slack-banner" id="slack-banner" hidden>
+          <span data-icon="slack"></span>
+          <span class="grow">Add Claude to Slack</span>
+          <button class="btn ctl" type="button" id="slack-install">
+            <span class="fill"></span><span class="label">Install</span>
+          </button>
+        </div>
+        <div class="divider"></div>
+        <button class="row" type="button" id="row-labs">
+          <span class="row-icon" data-icon="labs"></span>
+          <span class="row-label">Design</span>
+          <span class="chip"><span data-icon="labs"></span>Labs</span>
+          <span class="ext" data-icon="arrow-up-right"></span>
+        </button>
+        <div class="divider"></div>
+        <div style="display:flex;align-items:center;gap:4px">
+          <button class="row profile-row" type="button" id="btn-profile"
+                  aria-haspopup="menu" aria-expanded="false" aria-label="Profile menu">
+            <span class="avatar">P</span>
+            <span class="row-label">Patsquire <span class="sub">· Max</span></span>
+            <span class="row-icon" data-icon="chevron-down"></span>
+          </button>
+          <button class="btn icon-only muted" type="button" aria-label="Get apps and extensions"
+                  data-tip="Get apps">
+            <span class="fill"></span><span class="label"><span data-icon="download"></span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================ CONTENT PANE ========================= -->
+  <main class="dframe-content">
+    <div class="dframe-pane">
+
+      <!-- header (spec §7) -->
+      <div class="dframe-header" data-testid="chat-header">
+        <div class="header-scrim"></div>
+        <button class="btn icon-only muted header-collapsed-toggle" id="btn-sidebar-open" type="button"
+                aria-label="Open sidebar" data-tip="Open sidebar ⌘B">
+          <span class="fill"></span><span class="label"><span data-icon="sidebar"></span></span>
+        </button>
+
+        <div class="header-title" id="header-title" data-testid="chat-title-split" hidden>
+          <button class="btn title-btn" id="btn-title" type="button" aria-label="Rename chat">
+            <span class="fill"></span><span class="label"><span class="t" id="title-text">New chat</span></span>
+          </button>
+          <button class="btn icon-only title-caret" id="btn-title-menu" type="button"
+                  aria-haspopup="menu" aria-expanded="false" aria-label="More options">
+            <span class="fill"></span><span class="label"><span data-icon="chevron-down"></span></span>
+          </button>
+        </div>
+
+        <div class="header-drag"></div>
+        <div class="header-actions" id="header-actions">
+          <span class="chip beta-chip" id="beta-chip" hidden>Beta</span>
+          <button class="btn secondary" id="btn-share" type="button" hidden>
+            <span class="fill"></span><span class="label"><span data-icon="share"></span>Share</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- scroll region -->
+      <div class="pane-scroll" id="pane-scroll">
+
+        <!-- HOME (spec §9.5) -->
+        <div class="home" id="view-home">
+          <div class="home-col">
+            <div class="greeting anim-greeting">
+              <span class="mark" id="greeting-mark"></span>
+              <span id="greeting-text">Hello, night owl</span>
+            </div>
+            <div id="home-composer-slot"></div>
+            <div class="pills" id="quick-pills">
+              <button class="pill-quick" type="button" data-prompt="Write a launch announcement for a new feature">
+                <span class="row-icon" data-icon="write"></span>Write</button>
+              <button class="pill-quick" type="button" data-prompt="Explain how CSS container queries work">
+                <span class="row-icon" data-icon="learn"></span>Learn</button>
+              <button class="pill-quick" type="button" data-prompt="Write a debounce hook in TypeScript">
+                <span class="row-icon" data-icon="code"></span>Code</button>
+              <button class="pill-quick" type="button" data-prompt="Plan a simple weeknight dinner rotation">
+                <span class="row-icon" data-icon="life"></span>Life stuff</button>
+              <button class="pill-quick" type="button" data-prompt="Surprise me with something interesting">
+                <span class="row-icon" data-icon="dice"></span>Claude's choice</button>
+            </div>
+            <div class="ideas" id="cowork-ideas" hidden>
+              <h3>Ideas for you</h3>
+              <button class="idea-row" type="button" data-prompt="Send me a daily briefing">
+                <span class="pictogram" data-icon="briefing"></span>Send me a daily briefing</button>
+              <button class="idea-row" type="button" data-prompt="Organize my inbox">
+                <span class="pictogram" data-icon="inbox"></span>Organize my inbox</button>
+              <button class="idea-row" type="button" data-prompt="Customize Cowork for me">
+                <span class="pictogram" data-icon="customize"></span>Customize Cowork for me</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHAT (spec §11) -->
+        <div class="col-outer" id="view-chat" hidden>
+          <div class="sr-only" role="status" id="live-status"></div>
+          <div class="col-feed">
+            <div role="feed" aria-label="Chat messages" id="feed">
+              <p class="sr-only">Use the up and down arrow keys to move between messages.</p>
+            </div>
+            <div class="h-12-spacer"></div>
+            <div class="grow-spacer"></div>
+          </div>
+        </div>
+
+        <!-- SIDEBAR DESTINATIONS (spec §19) — filled by js/pages.js -->
+        <div class="page" id="view-page" hidden></div>
+
+        <!-- composer dock -->
+        <div class="dock" id="dock" hidden>
+          <div class="dock-inner">
+            <button class="scroll-btn" id="scroll-btn" type="button" aria-label="Scroll to bottom">
+              <span data-icon="arrow-down" data-icon-size="20"></span>
+            </button>
+            <div class="usage-band" id="usage-band" hidden>
+              <div class="usage-band-inner anim-band-rise" role="status">
+                <div class="line">
+                  <span>You've used 75% of your weekly limit</span>
+                  <button class="more-usage" type="button">Get more usage</button>
+                  <button class="btn icon-only muted" type="button" aria-label="Dismiss" id="usage-dismiss"
+                          style="height:24px;width:24px">
+                    <span class="fill"></span><span class="label"><span data-icon="close"></span></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div id="dock-composer-slot"></div>
+            <div class="composer-footnote" id="footnote">
+              Claude is AI and can make mistakes. Please double-check responses.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+
+<!-- ============================ COMPOSER (spec §9) ======================= -->
+<template id="tpl-composer">
+  <div class="composer" id="composer">
+    <div class="composer-inner">
+      <div style="position:relative">
+        <div class="editor-wrap" id="editor-wrap" data-variant="home">
+          <div class="editor" id="editor" contenteditable="true" role="textbox" translate="no"
+               data-testid="chat-input" aria-label="Write your prompt to Claude"><p class="is-empty" data-placeholder="How can I help you today?"><br></p></div>
+          <span class="sr-only" role="status" id="skill-arg-hint"></span>
+        </div>
+      </div>
+
+      <div class="composer-toolbar">
+        <div class="toolbar-left">
+          <button class="btn icon-only" id="btn-attach" type="button" style="margin-left:2px"
+                  aria-label="Add files, connectors, and more" aria-haspopup="menu" aria-expanded="false">
+            <span class="fill"></span><span class="label"><span data-icon="plus"></span></span>
+          </button>
+          <div class="seg" role="radiogroup" aria-label="Surface" id="seg-surface">
+            <div class="seg-thumb-track"><div class="seg-thumb"></div></div>
+            <span class="seg-item" role="radio" aria-checked="true" tabindex="0" data-value="chat">
+              <span class="seg-label">Chat</span>
+            </span>
+            <span class="seg-item" role="radio" aria-checked="false" tabindex="-1" data-value="cowork">
+              <span class="seg-label">Cowork</span>
+            </span>
+          </div>
+          <div class="chip-slot" id="chip-slot" style="display:flex;align-items:center;gap:4px"></div>
+        </div>
+
+        <div class="toolbar-grow"></div>
+
+        <div class="model-group">
+          <button class="btn model-btn" id="btn-model" type="button" data-testid="model-selector-dropdown"
+                  aria-label="Model: Opus 5 High" aria-haspopup="menu" aria-expanded="false">
+            <span class="fill"></span>
+            <span class="label">
+              <span class="m-name"><span id="model-name">Opus 5</span><span class="m-effort" id="model-effort">High</span></span>
+              <span class="m-caret" data-icon="chevron-down"></span>
+            </span>
+          </button>
+        </div>
+
+        <div class="mic-group">
+          <div class="gear-slot">
+            <button class="btn icon-only" id="btn-composer-settings" type="button" aria-label="Settings"
+                    aria-haspopup="menu" aria-expanded="false">
+              <span class="fill"></span><span class="label"><span data-icon="settings"></span></span>
+            </button>
+          </div>
+          <button class="btn mic-btn" id="btn-mic" type="button" aria-label="Press and hold to record">
+            <span class="fill"></span><span class="label"><span data-icon="mic"></span></span>
+          </button>
+        </div>
+
+        <div class="send-slot" id="send-slot">
+          <button class="btn icon-only" id="btn-voice" type="button" aria-label="Use voice mode">
+            <span class="fill"></span><span class="label" id="voice-icon"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="cowork-row" id="cowork-row" hidden>
+        <button class="btn" type="button" aria-haspopup="menu" aria-expanded="false">
+          <span class="fill"></span><span class="label"><span data-icon="project-tag"></span>Project
+          <span data-icon="chevron-down"></span></span>
+        </button>
+        <button class="btn" type="button" aria-haspopup="menu" aria-expanded="false">
+          <span class="fill"></span><span class="label"><span data-icon="manual"></span>Manual
+          <span data-icon="chevron-down"></span></span>
+        </button>
+        <span class="spacer"></span>
+        <span class="cowork-note"><span data-icon="bolt"></span>2× more usage until August 5</span>
+      </div>
+    </div>
+    <input type="file" id="file-upload" data-testid="file-upload" aria-label="Upload files" multiple
+           style="position:absolute;z-index:-10;height:0;width:0;overflow:hidden;opacity:0">
+  </div>
+</template>
+
+<div id="portal-layer" class="portal-layer"></div>
+
+<script src="js/icons.js"></script>
+<script src="js/menus.js"></script>
+<script src="js/stream.js"></script>
+<script src="js/data.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

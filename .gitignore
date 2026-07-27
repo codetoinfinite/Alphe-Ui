@@ -1,0 +1,53 @@
+# ---- reference material (local only, not redistributed) --------------------
+research/
+UI-SPEC.md
+
+# ---- secrets ---------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+.netrc
+secrets.*
+
+# ---- os / editor -----------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+!.vscode/extensions.json
+*.sublime-workspace
+
+# ---- node / build ----------------------------------------------------------
+node_modules/
+dist/
+build/
+.cache/
+coverage/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# ---- python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ---- misc ------------------------------------------------------------------
+tmp/
+temp/
+*.tmp
